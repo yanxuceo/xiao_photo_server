@@ -106,22 +106,23 @@ esp_err_t network_wifi_connect(void)
 
 // ==================== Multipart Upload ====================
 
-esp_err_t network_upload_jpeg(const uint8_t *jpeg, size_t len)
+esp_err_t network_upload_jpeg(const uint8_t *jpeg, size_t len, const char *trigger)
 {
     if (!jpeg || len == 0) return ESP_ERR_INVALID_ARG;
+    if (!trigger) trigger = "scheduled";
 
     char prologue[512];
     int p_len = snprintf(prologue, sizeof(prologue),
         "--" MP_BOUNDARY "\r\n"
         "Content-Disposition: form-data; name=\"trigger\"\r\n\r\n"
-        "scheduled\r\n"
+        "%s\r\n"
         "--" MP_BOUNDARY "\r\n"
         "Content-Disposition: form-data; name=\"device_id\"\r\n\r\n"
         "%s\r\n"
         "--" MP_BOUNDARY "\r\n"
         "Content-Disposition: form-data; name=\"image\"; filename=\"capture.jpg\"\r\n"
         "Content-Type: image/jpeg\r\n\r\n",
-        DEVICE_ID);
+        trigger, DEVICE_ID);
 
     static const char epilogue[] = "\r\n--" MP_BOUNDARY "--\r\n";
     const size_t e_len = sizeof(epilogue) - 1;

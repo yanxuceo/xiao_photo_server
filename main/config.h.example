@@ -15,5 +15,14 @@
 // Device identity
 #define DEVICE_ID       "esp32cam_balcony_01"
 
-// Capture interval
-#define CAPTURE_INTERVAL_MS  5000   // 5 seconds for MVP
+// How often to capture a frame and run motion detection.
+// Smaller = more responsive to fast subjects (birds), but more CPU.
+#define MOTION_CHECK_INTERVAL_MS  1000
+
+// Average per-pixel luma diff (0-255) required to trigger an upload.
+// Typical tuning: 5 = very sensitive, 10 = balanced, 20 = only big changes.
+#define MOTION_THRESHOLD           8
+
+// Max time between uploads even when nothing is moving — a heartbeat so the
+// server knows the device is alive and has a current baseline frame.
+#define HEARTBEAT_INTERVAL_MS  (5 * 60 * 1000)   // 5 minutes
