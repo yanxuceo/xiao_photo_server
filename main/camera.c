@@ -46,8 +46,8 @@ esp_err_t camera_init(void)
         .ledc_channel = LEDC_CHANNEL_0,
 
         .pixel_format = PIXFORMAT_JPEG,
-        .frame_size   = FRAMESIZE_SXGA,    // 1280x1024
-        .jpeg_quality = 6,                 // lower = better quality (range 0-63)
+        .frame_size   = FRAMESIZE_SVGA,    // 800x600
+        .jpeg_quality = 10,                // lower = better quality (range 0-63)
         .fb_count     = 2,
         .fb_location  = CAMERA_FB_IN_PSRAM,
         .grab_mode    = CAMERA_GRAB_LATEST,
@@ -66,7 +66,7 @@ esp_err_t camera_init(void)
         s->set_saturation(s, 1);     // slightly more vivid
     }
 
-    ESP_LOGI(TAG, "Camera initialized (UXGA JPEG, OV2640)");
+    ESP_LOGI(TAG, "Camera initialized (SVGA JPEG, OV2640)");
     return ESP_OK;
 }
 

@@ -1,6 +1,7 @@
 # ESP-IDF build artifacts
 build/
 managed_components/
+.cache/
 
 # sdkconfig backups
 sdkconfig.old
