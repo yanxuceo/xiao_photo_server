@@ -46,8 +46,8 @@ esp_err_t camera_init(void)
         .ledc_channel = LEDC_CHANNEL_0,
 
         .pixel_format = PIXFORMAT_JPEG,
-        .frame_size   = FRAMESIZE_SVGA,    // 800x600
-        .jpeg_quality = 10,                // lower = better quality (range 0-63)
+        .frame_size   = FRAMESIZE_XGA,     // 1024x768
+        .jpeg_quality = 6,                 // lower = better quality (range 0-63)
         .fb_count     = 2,
         .fb_location  = CAMERA_FB_IN_PSRAM,
         .grab_mode    = CAMERA_GRAB_LATEST,
@@ -64,9 +64,19 @@ esp_err_t camera_init(void)
     if (s) {
         s->set_brightness(s, 1);     // slightly brighter
         s->set_saturation(s, 1);     // slightly more vivid
+        s->set_contrast(s, 1);       // slightly more contrast
+        s->set_sharpness(s, 2);      // sharper edges (-2..2)
+        s->set_denoise(s, 8);        // mild denoise (0..255)
+        s->set_lenc(s, 1);           // lens shading correction (fixes dark corners)
+        s->set_bpc(s, 1);            // bad pixel correction
+        s->set_wpc(s, 1);            // white pixel correction
+        s->set_raw_gma(s, 1);        // gamma correction
+        s->set_aec2(s, 1);           // 2nd-stage auto exposure (better in low light)
+        s->set_ae_level(s, 2);       // bias AE target brighter (-2..2)
+        s->set_gainceiling(s, GAINCEILING_16X);  // allow more gain for dim scenes
     }
 
-    ESP_LOGI(TAG, "Camera initialized (SVGA JPEG, OV2640)");
+    ESP_LOGI(TAG, "Camera initialized (XGA JPEG, OV2640)");
     return ESP_OK;
 }
 

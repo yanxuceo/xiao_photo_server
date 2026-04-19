@@ -1,5 +1,8 @@
 #pragma once
 
+// Copy this file to config.h and fill in real values.
+// config.h is gitignored to keep credentials out of version control.
+
 // Wi-Fi
 #define WIFI_SSID       "your-wifi-ssid"
 #define WIFI_PASSWORD   "your-wifi-password"

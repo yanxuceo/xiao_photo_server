@@ -9,6 +9,6 @@
         "OPENOCD_USB_ADAPTER_LOCATION": "0-1",
         "IDF_TARGET": "esp32s3"
     },
-    "idf.port": "/dev/tty.usbmodem101",
+    "idf.port": "/dev/tty.usbmodem1101",
     "idf.flashType": "UART"
 }

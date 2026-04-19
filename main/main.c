@@ -46,9 +46,11 @@ void app_main(void)
         return;
     }
 
-    // Discard first frame (sensor warm-up).
-    camera_fb_t *warmup = camera_capture();
-    if (warmup) camera_return_fb(warmup);
+    // Discard first 5 frames so AE/AWB can converge before we upload.
+    for (int i = 0; i < 5; i++) {
+        camera_fb_t *w = camera_capture();
+        if (w) camera_return_fb(w);
+    }
     ESP_LOGI(TAG, "Camera warmed up");
 
     xTaskCreate(photo_task, "photo_task", 8192, NULL, 5, NULL);

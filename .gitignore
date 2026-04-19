@@ -13,3 +13,6 @@ sdkconfig.ci
 # Editor
 *.swp
 *.swo
+
+# Local config (contains Wi-Fi credentials)
+main/config.h
