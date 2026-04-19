@@ -1,0 +1,14 @@
+{
+    "idf.currentSetup": "/Users/xdong/esp-idf/v5.5.1/esp-idf",
+    "idf.openOcdConfigs": [
+        "board/esp32s3-builtin.cfg"
+    ],
+    "idf.customExtraVars": {
+        "OPENOCD_SCRIPTS": "/Users/xdong/.espressif/tools/openocd-esp32/v0.12.0-esp32-20230921/openocd-esp32/share/openocd/scripts",
+        "ESP_ROM_ELF_DIR": "/Users/xdong/.espressif/tools/esp-rom-elfs/20230320/",
+        "OPENOCD_USB_ADAPTER_LOCATION": "0-1",
+        "IDF_TARGET": "esp32s3"
+    },
+    "idf.port": "/dev/tty.usbmodem101",
+    "idf.flashType": "UART"
+}
